@@ -1,0 +1,1 @@
+Welcome to the cstore_fdw wiki!
