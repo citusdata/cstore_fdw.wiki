@@ -1,4 +1,4 @@
-#### v1.1 (Expected to be released by end of August)
+#### v1.1 (Expected to be released by end of July)
  * (Feature) Automatically manage files.
  * (Feature) Delete files on DROP TABLE.
  * (Fix) Return empty table if no data has been loaded. Currently it errors out.
