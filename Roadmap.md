@@ -5,7 +5,7 @@
  * (CitusDB) Fix issues with CitusDB integration: table fetching, master_apply_delete_command, concurrent staging.
 
 
-#### v1.2 (Expected to be released by end of November)
+#### v1.2 (Expected to be released by end of October)
  * (Feature) Support "INSERT INTO ... SELECT ...".
  * (Feature) Backup script.
  * (Optimization) Improve memory usage.
