@@ -1,5 +1,8 @@
 #### Citus DB Changes (Expected to be done by mid August, and released with next version of CitusDB).
- * Fix issues with CitusDB integration: table fetching, master_apply_delete_command, concurrent staging.
+ * Fix table fetching,
+ * Fix master_apply_delete_command,
+ * Fix concurrent staging,
+ * Fix \stage with recent changes.
 
 #### v1.1 (Expected to be released by end of July)
  * (Feature) Automatically manage files. [DONE]
