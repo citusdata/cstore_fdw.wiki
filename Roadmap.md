@@ -1,14 +1,15 @@
-#### v1.1 (Expected to be released by end of July)
- * (Feature) Automatically manage files.
- * (Feature) Delete files on DROP TABLE.
- * (Fix) Return empty table if no data has been loaded. Currently it errors out.
- * (CitusDB) Fix issues with CitusDB integration: table fetching, master_apply_delete_command, concurrent staging.
+#### Citus DB Changes (Expected to be done by mid August, and released with next version of CitusDB).
+ * Fix issues with CitusDB integration: table fetching, master_apply_delete_command, concurrent staging.
 
+#### v1.1 (Expected to be released by end of July)
+ * (Feature) Automatically manage files. [DONE]
+ * (Feature) Delete files on DROP TABLE. [IN PROGRESS]
+ * (Fix) Return empty table if no data has been loaded. Currently it errors out. [IN  PROGRESS]
 
 #### v1.2 (Expected to be released by end of October)
  * (Feature) Support "INSERT INTO ... SELECT ...".
  * (Feature) Backup script.
- * (Optimization) Improve memory usage.
+ * (Optimization) Improve memory usage. [RESEARCHED]
  * (Fix) Fix estimation related functions.
  * (Feature) Make controlling memory usage easier.
 
