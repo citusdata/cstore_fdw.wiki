@@ -6,8 +6,15 @@
 
 #### v1.1 (Expected to be released by end of July)
  * (Feature) Automatically manage files. [DONE]
- * (Feature) Delete files on DROP TABLE. [IN PROGRESS]
- * (Fix) Return empty table if no data has been loaded. Currently it errors out. [IN  PROGRESS]
+ * (Feature) Delete files on DROP TABLE. [DONE]
+ * (Fix) Return empty table if no data has been loaded. Currently it errors out. [DONE]
+ * (Feature) Implement COPY TO which is needed for Citus DB integration.
+ * (Upgrade) Change version to 1.1 and add Upgrade script.
+ * (Documentation) Update README file:
+   * Changes that are added in this release,
+   * How to use skip-indexes,
+   * How to uninstall,
+   * How to upgrade from 1.0.
 
 #### v1.2 (Expected to be released by end of October)
  * (Feature) Support "INSERT INTO ... SELECT ...".
