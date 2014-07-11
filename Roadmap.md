@@ -10,7 +10,7 @@
  * (Fix) Return empty table if no data has been loaded. Currently it errors out. [DONE]
  * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
  * (Fix) Fix overestimating relation column counts in CStoreGetForeignPaths. [IN PROGRESS]
- * (Feature) Implement COPY TO which is needed for Citus DB integration.
+ * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
  * (Upgrade) Change version to 1.1 and add Upgrade script.
  * (Documentation) Update README file:
    * Changes that are added in this release,
