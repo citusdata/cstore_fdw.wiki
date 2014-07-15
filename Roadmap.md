@@ -8,9 +8,9 @@
  * (Feature) Automatically manage files. [DONE]
  * (Feature) Delete files on DROP TABLE. [DONE]
  * (Fix) Return empty table if no data has been loaded. Currently it errors out. [DONE]
- * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
  * (Fix) Fix overestimating relation column counts in CStoreGetForeignPaths. [IN PROGRESS]
  * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
+ * (Feature) Implement a function for getting table size of a cstore table. [IN PROGRESS]
  * (Upgrade) Change version to 1.1 and add Upgrade script.
  * (Documentation) Update README file:
    * Changes that are added in this release,
@@ -19,6 +19,7 @@
    * How to upgrade from 1.0.
 
 #### v1.2 (Expected to be released by end of October)
+ * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
  * (Feature) Support "INSERT INTO ... SELECT ...".
  * (Feature) Backup script.
  * (Optimization) Improve memory usage. [RESEARCHED]
