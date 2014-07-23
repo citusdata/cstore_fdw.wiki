@@ -8,7 +8,7 @@
  * (Feature) Automatically manage files. [DONE]
  * (Feature) Delete files on DROP TABLE. [DONE]
  * (Fix) Return empty table if no data has been loaded. Currently it errors out. [DONE]
- * (Fix) Fix overestimating relation column counts in CStoreGetForeignPaths. [IN PROGRESS]
+ * (Fix) Fix overestimating relation column counts in CStoreGetForeignPaths. [DONE]
  * (Feature) Implement a function for getting table size of a cstore table. [IN PROGRESS]
  * (Upgrade) Change version to 1.1 and add Upgrade script.
  * (Documentation) Update README file:
