@@ -9,9 +9,9 @@
  * (Feature) Delete files on DROP TABLE. [DONE]
  * (Fix) Return empty table if no data has been loaded. Currently it errors out. [DONE]
  * (Fix) Fix overestimating relation column counts in CStoreGetForeignPaths. [DONE]
- * (Feature) Implement a function for getting table size of a cstore table. [IN PROGRESS]
+ * (Feature) Implement a function for getting table size of a cstore table. [DONE]
  * (Upgrade) Change version to 1.1 and add Upgrade script.
- * (Documentation) Update README file:
+ * (Documentation) Update README file: [IN PROGRESS]
    * Changes that are added in this release,
    * How to use skip-indexes,
    * How to uninstall,
