@@ -1,7 +1,4 @@
-[[Home]]
-
-[Development Roadmap](Roadmap)
-
-[[CStore File Layout]]
-
-[[Memory Usage Improvement]]
+* **[[Home]]**
+* **[Development Roadmap](Roadmap)**
+* **[[CStore File Layout]]**
+* **[[Memory Usage Improvement]]**
