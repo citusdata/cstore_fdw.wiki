@@ -1,5 +1,3 @@
-# CStore File Layout
-
 Each table has two files:
 
 * **Table data file.** which contains the table data, and table skip lists which can be used for skipping blocks that doesn't match the query’s WHERE clause.
