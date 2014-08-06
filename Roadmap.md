@@ -10,8 +10,8 @@
  * (Fix) Return empty table if no data has been loaded. Currently it errors out. [DONE]
  * (Fix) Fix overestimating relation column counts in CStoreGetForeignPaths. [DONE]
  * (Feature) Implement a function for getting table size of a cstore table. [DONE]
- * (Upgrade) Change version to 1.1 and add Upgrade script. [IN PROGRESS]
- * (Documentation) Update README file: [IN PROGRESS]
+ * (Upgrade) Change version to 1.1 and add Upgrade script. [DONE]
+ * (Documentation) Update README file: [DONE]
    * Changes that are added in this release,
    * How to use skip-indexes,
    * How to uninstall,
