@@ -17,7 +17,7 @@
    * How to uninstall,
    * How to upgrade from 1.0.
 
-#### v1.2 (Expected to be released by end of October)
+#### v1.2 (Release time to be decided)
  * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
  * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
  * (Feature) Support "INSERT INTO ... SELECT ...".
