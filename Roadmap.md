@@ -17,14 +17,14 @@
    * How to uninstall,
    * How to upgrade from 1.0.
 
-#### v1.2 (Release time to be decided)
- * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
- * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
+#### v1.2 (Expected time by end of December)
  * (Feature) Support "INSERT INTO ... SELECT ...".
- * (Feature) Backup script.
  * (Optimization) Improve memory usage. [RESEARCHED]
- * (Fix) Fix estimation related functions.
- * (Feature) Make controlling memory usage easier.
+ * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
 
 #### v2.0
+ * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
+ * (Feature) Backup script.
+ * (Fix) Fix estimation related functions.
+ * (Feature) Make controlling memory usage easier.
  * Plan for v2.0 by end of 2014
