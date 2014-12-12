@@ -22,7 +22,7 @@
  * (Optimization) Improve memory usage. [IN PROGRESS]
  * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
 
-### v1.3 (Expected time by end of February)
+#### v1.3 (Expected time by end of February)
  * (Feature) Backup script.
  * (Fix) Fix estimation related functions.
 
