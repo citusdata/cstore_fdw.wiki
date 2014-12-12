@@ -18,13 +18,15 @@
    * How to upgrade from 1.0.
 
 #### v1.2 (Expected time by end of December)
- * (Feature) Support "INSERT INTO ... SELECT ...".
- * (Optimization) Improve memory usage. [RESEARCHED]
+ * (Feature) Support "INSERT INTO ... SELECT ...". [DONE]
+ * (Optimization) Improve memory usage. [IN PROGRESS]
  * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
+
+### v1.3 (Expected time by end of February)
+ * (Feature) Backup script.
+ * (Fix) Fix estimation related functions.
 
 #### v2.0
  * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
- * (Feature) Backup script.
- * (Fix) Fix estimation related functions.
  * (Feature) Make controlling memory usage easier.
  * Plan for v2.0 by end of 2014
