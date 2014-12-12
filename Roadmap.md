@@ -20,7 +20,7 @@
 #### v1.2 (Expected time by end of December)
  * (Feature) Support "INSERT INTO ... SELECT ...". [DONE]
  * (Optimization) Improve memory usage. [IN PROGRESS]
- * (Feature) Implement COPY TO which is needed for Citus DB integration. [IN PROGRESS]
+ * (Feature) Implement COPY TO which is needed for Citus DB integration. [DONE]
 
 #### v1.3 (Expected time by end of February)
  * (Feature) Backup script.
