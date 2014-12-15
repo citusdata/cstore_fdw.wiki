@@ -33,6 +33,7 @@ Average additional memory used per stripe load is 65MB for uncompressed and 67MB
 
 
 ## Read optimization
+### Description
 `LoadFilteredStripeData()` function reads all stripe's data into memory. It uncompresses the data if necessary. A proposed change here is to leave data in serialized format as it is and deserialize it only when needed. Savings in this will be more visible with compressed data. 
 
 In the test case, there are 150 000 x 12 = 1 800 000 `Datum` memory is allocated in addition to deserialized data. It takes 14.4MB of memory by itself. If we only deserialize/uncompress one block at a time we could reduce this usage to 10 000 x 12 x 8 = 960K (10% of original overhead or 13.4MB savings). There could be some additional memory usage due to additional metadata to be kept.
@@ -46,4 +47,37 @@ When relevant changes are made on the code. Following results are observed.
 
 This result was compatible with the expectation. We should be able reduce uncompressed case memory usage little bit more by optimizing memory use on `exists` data structure and other metadata.
 
+### Implementation
+Stripe data is organized in `StripeData->ColumnData->ColumnBlockData` order. 
+```
+typedef struct ColumnBlockData
+{
+	bool *existsArray;
+	Datum *valueArray;
+} ColumnBlockData;
 
+typedef struct ColumnData
+{
+	ColumnBlockData **blockDataArray;
+} ColumnData;
+
+typedef struct StripeData
+{
+	uint32 columnCount;
+	uint32 rowCount;
+	ColumnData **columnDataArray;
+} StripeData;
+
+```
+
+
+`LoadFilteredStripeData()` function calls `LoadColumnData()` which in turn loads each block of a column. This function uncompresses, and deserializes data as `Datum[]`. We removed this functionality and kept the serialized data in new field `ColumnBlockData->rawData`, `ColumnBlockData->valueArray` is left `NULL`. 
+Uncompress/deserialization is left to later stage. 
+
+A function `SetActiveBlock(ColumnData* columnData, uint64 blockIndex)` is introduced to make sure currently needed data is deserialized before being accessed inside `ReadStripeNextRow()`. New function basically checks if requested block is the same as block previously deserialized, if it is then returns. Otherwise, it frees the old `ColumnBlockData->valueArray`, sets it to `NULL`; decompresses/deserializes requested block data into `ColumnBlockData->valueArray' from 'ColumnBlockData->rawData'.
+
+`compressionType` attribute is needed at to uncompress, and 4 additional attributes (`rowCount, typeByValue, typeLength, typeAlign`) are needed to deserialize raw data. There fields are introduced into `ColumnBlockData` at present state.  There is an index variable introduced to `ColumnData` struct to keep index of current deserialized block.
+
+
+ 
+ 
