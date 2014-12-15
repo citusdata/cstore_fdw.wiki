@@ -78,6 +78,35 @@ A function `SetActiveBlock(ColumnData* columnData, uint64 blockIndex)` is introd
 
 `compressionType` attribute is needed at to uncompress, and 4 additional attributes (`rowCount, typeByValue, typeLength, typeAlign`) are needed to deserialize raw data. There fields are introduced into `ColumnBlockData` at present state.  There is an index variable introduced to `ColumnData` struct to keep index of current deserialized block.
 
+After the changes above data structures looks like 
+ 
+ ```
+typedef struct ColumnBlockData
+{
+	bool *existsArray;
+	Datum *valueArray;
+	StringInfo rawData;
+	CompressionType valueCompressionType;
+	uint32 rowCount;
+	bool typeByValue;
+	int typeLength;
+	char typeAlign;
+} ColumnBlockData;
 
- 
- 
+typedef struct ColumnData
+{
+	ColumnBlockData **blockDataArray;
+} ColumnData;
+
+typedef struct StripeData
+{
+	uint32 columnCount;
+	uint32 rowCount;
+	ColumnData **columnDataArray;
+} StripeData;
+
+```
+
+`ColumnBlockData` structure is polluted with additional state data. Attributes `typeByValue, typeLength, and typeAlign` could be retrieved from TupleDescriptor. `TupleDescriptor` is available at both TableReadState and TableWriteState. Attributes `rowCount and compressionType` are available at `ColumnBlockSkipNode` structure which is a part of `StripeSkipList`. This data is available via TableWriteState both not in TableReadState.
+
+We could also have two versions of `ColumnBlockData` for serialized and deserialized fashion. We could have `DeserializedColumnBlockData` as a part of TableReadState (and TableWriteState for writing). `ColumnBlockData` would only contain serialized versions of value data (and exist data).
