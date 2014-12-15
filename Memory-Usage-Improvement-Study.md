@@ -15,12 +15,35 @@ A test bed is created with following setup.
 ## Measurements
 A macro is used to log process memory usage using `mstats()`
 a macro is defined as follows
-`#define CSTORE_LOGMEM(msg) ( \
-		{struct mstats ms = mstats(); \
-		ereport(WARNING, (errmsg(msg " bytes used : %d", (int)(ms.bytes_used))));\
-		})`
+
+``` 
+#define CSTORE_LOGMEM(msg) ( \
+    {struct mstats ms = mstats(); \
+    ereport(WARNING, (errmsg(msg " bytes used : %d", (int)(ms.bytes_used))));\
+    })
+```
+
+
+
+
 
 Data is inserted into both tables using `copy` function from csv file. Traces are put inside `LoadFilteredStripeData()` to log memory usage before and after the stripe load. Following query is executed so that it will cause reading of all stripes and their column values.  `copy (select * from customer_reviews) to '/dev/null';`
 
 Average additional memory used per stripe load is 65MB for uncompressed and 67MB for compressed case. This includes metadata allocated for stripe/block skipping, and exists array for each row/column. 
+
+
+## Read optimization
+`LoadFilteredStripeData()` function reads all stripe's data into memory. It uncompresses the data if necessary. A proposed change here is to leave data in serialized format as it is and deserialize it only when needed. Savings in this will be more visible with compressed data. 
+
+In the test case, there are 150 000 x 12 = 1 800 000 `Datum` memory is allocated in addition to deserialized data. It takes 14.4MB of memory by itself. If we only deserialize/uncompress one block at a time we could reduce this usage to 10 000 x 12 x 8 = 960K (10% of original overhead or 13.4MB savings). There could be some additional memory usage due to additional metadata to be kept.
+
+When relevant changes are made on the code. Following results are observed. 
+
+| Type | Memory Usage  (before) | Memory Usage (After)| Difference |
+| ---- | ---------------------: | --------------------:| ----------: |
+| uncompressed | 65MB | 51MB| -14MB |
+| compressed | 67MB | 20MB| -47MB |
+
+This result was compatible with the expectation. We should be able reduce uncompressed case memory usage little bit more by optimizing memory use on `exists` data structure and other metadata.
+
 
