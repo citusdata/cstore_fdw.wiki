@@ -197,5 +197,5 @@ Memory requirement of a stripe may go down to 1.5x stripe data for uncompressed 
 ### Impact
 1. `CreateEmptyStripeData()` will be changed to create containers for `ColumnBlockData` pointers for each column/block. (code deletion), and memory would be allocated for `DeserializedColumnBlockData` for each column.
 2. a block full check will be made upon insertion of each row. when a block is filled, it would be serialized/compressed and stored in memory, existing data may need to be cleared in `DeserializedColumnBlockData` structure.
-3. 'FlushStripe()' will be changed to only serialized/flush last active block (code removal). 
+3. `FlushStripe()` will be changed to only serialized/flush last active block (code removal). 
  
