@@ -182,6 +182,7 @@ Therefore, for each stripe we create 28.8 MB for data storage, memory as data si
 As we did in memory read optimizations, we do not need to keep all stripe data both in deserialized/serialized format. We could make some savings by keeping single copy.
 
 Proposed changes are
+
 1. Use the same data structures used in read optimizations
 2. keep only serialized/compressed data in memory for whole stripe
 3. keep data in deserialized form only for one block of columns.
