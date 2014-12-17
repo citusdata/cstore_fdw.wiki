@@ -151,3 +151,7 @@ Currently accessed block is deserialized and accessible inside `StripeData` stru
 `DeserializedColumnBlockData->existsArray` and  `DeserializedColumnBlockData->valueArray` memory storage is allocated once when the stripe is being loaded, all block reloads use the same memory for those arrays. This will reduce allocations of big memory chunks (80KB for exist array, 80KB value array) at each block reload.
 
 Note that there is an additional member  `uncompressedDataBuffer` in `DeserializedColumnBlockData` struct. It is needed to keep track of buffer of uncompressed data since `Datum`s inside valueArray contain references to original data. It needs to be freed/realloced during block reloads at this time. Further improvement would be to reuse previously allocated memory, and grow it if needed. That would require some changes in existing decompression code. 
+### Code Changes
+Few changes are needed
+* Remove uncompress/deserialization parts from `LoadColumnData()` function and keep the data as it was read from disk. It will also need to record compression type and number of rows in the data block.
+* add a function to decompress/deserialize block data for target block. This function needs to be called inside `CStoreReadNextRow()` function just before `ReadStripeNextRow()` to make sure target block data is available for accessing.
