@@ -155,3 +155,47 @@ Note that there is an additional member  `uncompressedDataBuffer` in `Deserializ
 Few changes are needed
 * Remove uncompress/deserialization parts from `LoadColumnData()` function and keep the data as it was read from disk. It will also need to record compression type and number of rows in the data block.
 * add a function to decompress/deserialize block data for target block. This function needs to be called inside `CStoreReadNextRow()` function just before `ReadStripeNextRow()` to make sure target block data is available for accessing.
+
+## Write Optimizations
+### Current State
+Current write operation work as follows
+* table header/footer structures are created/initialized at `CStoreBeginWrite()`
+* `CStoreWriteRow()` is called for inserting a row into stripe
+* it checks if a stripe exist to write into
+  * creates an empty stripe if needed (1)
+* computes block index and block row index from current rowCount
+* sets attribute values for each column data at target block (2)
+* updates block min/max values for each column data
+* if stripe row count reaches row count limit
+  * stripe is flushed to disk (3)
+
+There are 2 main areas that large chunks of memory is allocated.
+1. `CreateEmptyStripeData()` function allocates exist and value data buffers for a fully loaded stripe. In the case study this is 150 000 x 12 x ( 8 + 8) = 28.8 MB, excluding auxiliary memory to keep some extra pointers. 
+2. memory is allocated for each Datum that is of type by reference
+3. `FlushDisk()` function 
+  3. serializes value array and exist arrays per column/block basis. whole serialized stripe data is kept in memory.
+  3. compresses column/block data, buffers used for compression are as big as the original data buffers.
+
+Therefore, for each stripe we create 28.8 MB for data storage, memory as data size in stripe, memory as data size for serialization buffer, and memory as data size for compression buffer (serialized data buffer is freed in compressed case). Total memory used for write operation is 2 x stripe data size + 28.8MB + metadata memory. It is useful to note that item 2 also contains excessive number of memory allocations for each Datum of type by reference.
+
+### Proposal
+As we did in memory read optimizations, we do not need to keep all stripe data both in deserialized/serialized format. We could make some savings by keeping single copy.
+
+Proposed changes are
+1. Use the same data structures used in read optimizations
+2. keep only serialized/compressed data in memory for whole stripe
+3. keep data in deserialized form only for one block of columns.
+4. serialize/compress data values once a column data block is full.
+
+### Savings
+Currently single stripe takes 2 x actual data + 28.8MB + some overhead in memory. After the changes memory will be needed for
+* serialized/compressed content
+* only one block of deserialized content. 
+
+Memory requirement of a stripe may go down to 1.5x stripe data for uncompressed case. Probably even less than the data size for compressed case as opposed almost 3x in current state.
+
+### Impact
+1. `CreateEmptyStripeData()` will be changed to create containers for `ColumnBlockData` pointers for each column/block. (code deletion), and memory would be allocated for `DeserializedColumnBlockData` for each column.
+2. a block full check will be made upon insertion of each row. when a block is filled, it would be serialized/compressed and stored in memory, existing data may need to be cleared in `DeserializedColumnBlockData` structure.
+3. 'FlushStripe()' will be changed to only serialized/flush last active block (code removal). 
+ 
