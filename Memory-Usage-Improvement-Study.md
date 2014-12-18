@@ -208,9 +208,11 @@ The same memory usage function is used to get process memory usage. Memory usage
 
 | Type | Memory Usage  (before) | Memory Usage (After)| Difference |
 | ---- | ---------------------: | --------------------:| ----------: |
-| uncompressed (1) | 84MB | MB| MB |
-| uncompressed (2)| 95MB | MB| MB |
-| uncompressed (Total)| 179MB | MB| MB |
-| compressed (1) | 84MB | MB| MB |
-| compressed (2)| 40MB | MB| MB |
-| compressed (Total)| 124MB | MB| MB |
+| uncompressed (1) | 84MB | *MB| *MB |
+| uncompressed (2)| 95MB | *MB| *MB |
+| uncompressed (Total)| 179MB | 105MB| -74MB |
+| compressed (1) | 84MB | *MB| *MB |
+| compressed (2)| 40MB | *MB| *MB |
+| compressed (Total)| 124MB | 45MB|-79MB |
+
+Note that since we do not keep whole deserialized data, we could only measure total memory usage. Results are in line with expectations.
