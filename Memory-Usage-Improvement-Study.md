@@ -195,8 +195,22 @@ Currently single stripe takes 2 x actual data + 28.8MB + some overhead in memory
 
 Memory requirement of a stripe may go down to 1.5x stripe data for uncompressed case. Probably even less than the data size for compressed case as opposed almost 3x in current state.
 
+In the test case, after the improvements we should have savings about 60 MBs for uncompressed, and about 80MBs for compressed case.
+
 ### Impact
 1. `CreateEmptyStripeData()` will be changed to create containers for `ColumnBlockData` pointers for each column/block. (code deletion), and memory would be allocated for `DeserializedColumnBlockData` for each column.
 2. a block full check will be made upon insertion of each row. when a block is filled, it would be serialized/compressed and stored in memory, existing data may need to be cleared in `DeserializedColumnBlockData` structure.
 3. `FlushStripe()` will be changed to only serialized/flush last active block (code removal). 
  
+### Measurement
+The same memory usage function is used to get process memory usage. Memory usage at 2 parts are recorded: 1- memory used to store deserialized data and related metadata
+2- memory used during flush operation (serialization/compression)
+
+| Type | Memory Usage  (before) | Memory Usage (After)| Difference |
+| ---- | ---------------------: | --------------------:| ----------: |
+| uncompressed (1) | 84MB | MB| MB |
+| uncompressed (2)| 95MB | MB| MB |
+| uncompressed (Total)| 179MB | MB| MB |
+| compressed (1) | 84MB | MB| MB |
+| compressed (2)| 40MB | MB| MB |
+| compressed (Total)| 124MB | MB| MB |
