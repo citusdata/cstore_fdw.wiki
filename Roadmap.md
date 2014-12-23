@@ -26,6 +26,9 @@
  * (Feature) Backup script.
  * (Fix) Fix estimation related functions.
 
+#### v1.4
+ * (Feature) Support tablespaces
+
 #### v2.0
  * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
  * (Feature) Make controlling memory usage easier.
