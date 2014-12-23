@@ -29,6 +29,7 @@
 #### v1.4
  * (Feature) Support tablespaces.
  * (Fix) Fix adding and removing columns.
+ * (Feature) Copy column list.
 
 #### v2.0
  * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
