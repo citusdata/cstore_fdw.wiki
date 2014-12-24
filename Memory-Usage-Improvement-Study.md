@@ -216,3 +216,6 @@ The same memory usage function is used to get process memory usage. Memory usage
 | compressed (Total)| 124MB | 45MB|-79MB |
 
 Note that since we do not keep whole deserialized data, we could only measure total memory usage. Results are in line with expectations.
+
+### Further Improvements
+While we have achieved good amount of savings, 105MB memory usage is still has areas of improvement. We can have additional savings by dismissing the use of valueArray and directly serialize data as individual rows are added. This will save us from storing column values. It would also reduce number of allocations drastically. DatumCopy() function will never be called, and no memory allocation will be made for value storage.
