@@ -1,5 +1,5 @@
 #### Citus DB Changes (Expected to be done by mid August, and released with next version of CitusDB).
- * Fix table fetching,
+ * Fix table fetching, [IN PROGRESS]
  * Fix master_apply_delete_command, [DONE]
  * Fix concurrent staging,
  * Fix \stage with recent changes. [DONE]
