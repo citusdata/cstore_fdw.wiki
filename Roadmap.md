@@ -19,8 +19,16 @@
 
 #### v1.2 (Expected time mid-January 2015)
  * (Feature) Support "INSERT INTO ... SELECT ...". [DONE]
- * (Optimization) Improve memory usage. [IN PROGRESS]
+ * (Optimization) Improve memory usage. [DONE]
  * (Feature) Implement COPY TO which is needed for Citus DB integration. [DONE]
+ * Final steps:
+  * TODO.md [DONE]
+  * README.md
+  * Meta.json
+  * All dates
+  * upgrade script
+  * .control
+  * .h
 
 #### v1.3 (Expected time by end of February 2015)
  * (Feature) Backup script.
