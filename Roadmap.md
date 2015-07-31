@@ -17,7 +17,7 @@
    * How to uninstall,
    * How to upgrade from 1.0.
 
-#### v1.2 (Expected time mid-January 2015)
+#### v1.2 (Expected time mid-March 2015)
  * (Feature) Support "INSERT INTO ... SELECT ...". [DONE]
  * (Optimization) Improve memory usage. [DONE]
  * (Feature) Implement COPY TO which is needed for Citus DB integration. [DONE]
@@ -30,16 +30,19 @@
   * .control [DONE]
   * .h [DONE]
 
-#### v1.3 (Expected time by end of February 2015)
- * (Feature) Backup script.
- * (Fix) Fix estimation related functions.
-
-#### v1.4
- * (Feature) Support tablespaces.
+#### v1.3 (Expected end of July 2015)
  * (Fix) Fix adding and removing columns.
  * (Feature) Copy column list.
+ * (Fix) Fix estimation related functions.
+ * (Fix) Fix copying into tables with dropped columns.
 
-#### v2.0
- * (Fix) Fix copying into tables with dropped columns. [IN PROGRESS]
+#### v1.4 (Expected mid October 2015)
+ * (Feature) Backup script.
+ * (Fix) Postgresql 9.5.x compatibility updates
+
+#### v2.0+
  * (Feature) Make controlling memory usage easier.
- * Plan for v2.0 by end of 2014
+ * (Feature) Support tablespaces.
+ * (Feature) Delete columns
+ * (Feature) Update columns
+ * (Feature) Concurrency improvements
