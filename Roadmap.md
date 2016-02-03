@@ -30,17 +30,18 @@
   * .control [DONE]
   * .h [DONE]
 
-#### v1.3 (Expected end of July 2015)
+#### v1.3 (July 2015)
  * (Fix) Fix adding and removing columns.
  * (Feature) Copy column list.
  * (Fix) Fix estimation related functions.
  * (Fix) Fix copying into tables with dropped columns.
 
-#### v1.4 (Expected mid October 2015)
- * (Feature) Backup script.
+#### v1.4 (Jan 2016)
+ * (Feature) Truncate table.
  * (Fix) Postgresql 9.5.x compatibility updates
 
 #### v2.0+
+ * (Feature) Backup script.
  * (Feature) Make controlling memory usage easier.
  * (Feature) Support tablespaces.
  * (Feature) Delete columns
